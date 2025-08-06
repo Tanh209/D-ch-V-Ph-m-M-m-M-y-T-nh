@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gói Dịch Vụ</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body class="goi-page">
+    <div class="header-container">
+      <a href="index.html" class="back-button">← QUAY LẠI TRANG CHỦ</a>
+    </div>
+    <div class="container">
+      <div class="right-panel">
+        <div class="content-box">
+          <h1 class="greeting">Người có kinh tế</h1>
+          <p class="intro">Bạn có thể chọn dịch vụ dưới đây.</p>
+          <div class="button-list">
+            <a href="contact.html" class="custom-button">Cài win 10,11/phần mềm máy tính/bảo hành 6 tháng / 250k</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="chatbot-widget">
+      <div id="chatbot-button">
+        <i class="fa-solid fa-comments"></i>
+      </div>
+      <div id="chatbot-container">
+        <div class="chatbot-header">Trợ lý ảo</div>
+        <div class="chatbot-messages">
+          <div class="bot-message">
+            Xin chào! Em là trợ lý ảo. Anh/chị cần hỗ trợ gì không ạ?
+          </div>
+        </div>
+        <div class="chatbot-input">
+          <input
+            type="text"
+            id="user-input"
+            placeholder="Nhập câu hỏi của bạn..."
+          />
+          <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const chatbotWidget = document.getElementById("chatbot-widget");
+        const chatbotButton = document.getElementById("chatbot-button");
+        const chatbotMessages = document.querySelector(".chatbot-messages");
+        const userInput = document.getElementById("user-input");
+        const sendBtn = document.getElementById("send-btn");
+
+        chatbotButton.addEventListener("click", function () {
+          chatbotWidget.classList.toggle("active");
+        });
+
+        sendBtn.addEventListener("click", sendMessage);
+        userInput.addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            sendMessage();
+          }
+        });
+
+        function sendMessage() {
+          const userMessage = userInput.value.trim();
+          if (userMessage === "") return;
+
+          const userMessageDiv = document.createElement("div");
+          userMessageDiv.classList.add("user-message");
+          userMessageDiv.textContent = userMessage;
+          chatbotMessages.appendChild(userMessageDiv);
+
+          chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+
+          setTimeout(() => {
+            let botResponse =
+              "Xin lỗi, em chưa hiểu câu hỏi của anh/chị. Anh/chị có thể hỏi lại rõ hơn không ạ?";
+            const lowerCaseMessage = userMessage.toLowerCase();
+
+            if (
+              lowerCaseMessage.includes("chào") ||
+              lowerCaseMessage.includes("hello")
+            ) {
+              botResponse = "Chào anh/chị, em có thể giúp gì ạ?";
+            } else if (
+              lowerCaseMessage.includes("dịch vụ") ||
+              lowerCaseMessage.includes("gói")
+            ) {
+              botResponse =
+                "Em có các gói dịch vụ như: Cài win, Thiết kế web, Hợp tác,... Anh/chị có thể xem chi tiết trên trang chủ ạ.";
+            } else if (
+              lowerCaseMessage.includes("liên hệ") ||
+              lowerCaseMessage.includes("sdt")
+            ) {
+              botResponse =
+                "Anh/chị có thể liên hệ qua hotline: 0987 654 321, email hoặc Facebook ạ.";
+            } else if (lowerCaseMessage.includes("giá")) {
+              botResponse =
+                "Giá dịch vụ tùy thuộc vào từng gói, anh/chị có thể xem chi tiết tại các trang gói ạ.";
+            }
+
+            const botMessageDiv = document.createElement("div");
+            botMessageDiv.classList.add("bot-message");
+            botMessageDiv.textContent = botResponse;
+            chatbotMessages.appendChild(botMessageDiv);
+
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+          }, 500);
+
+          userInput.value = "";
+        }
+      });
+    </script>
+  </body>
+</html>
